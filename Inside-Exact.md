@@ -60,6 +60,11 @@ Components get only one parameter, their configuration. In this configuration ob
 
 We can render as often we want because only changes are really sent to the browser (to the DOM), this is the virtual DOM mechanism. DOM is the hierarchy seen by the browser, each time you modify the DOM, the browser redraw the screen where the changes occur... this is a slow process. So to avoid this, exact maintain internally  a virtual DOM, an exact super fast copy of the real one. When you re-render an element, exact check if something change, what is the change and then decide if a real DOM change is needed, if so do it. In fact, if nothing change, you can render your full app with thousand of components every ms without any change in the browser, this is really fast.
 
+Well, i have to stop and talk about events and hierarchy (it's a rule): **sub elements never know their parents**. They must act as if they were orphans or living in an empty space. So how can they notify somebody that something happen for them ?  - Events - The owner of sub items can listen to them for such events or it can give them a callback to call in this case. To do that, it will observe/listen the sub element.
+So, from an owner to a sub element, we use configuration and from a sub to an owner, we use events (or callbacks). Of course, the rule is safe for a component to expose methods to use to change the configuration. A button can have a method setTitle(title) to change it's title.
+
+
+
 # Practice #
 
 Let's take the button example:
@@ -69,9 +74,6 @@ It will also be a generator of events (clicks). In this case, the button configu
 new Button( { title: 'hello beautiful world' } );
 ```
  
-Well, i have to stop and talk about events and hierarchy (it's a rule): **sub elements never know their parents**. They must act as if they were orphans or living in an empty space. So how can they notify somebody that something happen for them ?  - events - The owner of sub items can listen to them for such events or it can give them a callback to call in this case. To do that, it will observe/listen the sub element.
-
-Ok, we can continue with our button. The rendering of our button is simple:
 
 ``` javascript
 return {
