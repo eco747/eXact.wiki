@@ -1,1 +1,0 @@
-HTML elements can be defined or rendered by a JSON description.
