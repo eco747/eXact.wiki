@@ -87,8 +87,13 @@ return {
 
 Oups, that all - where is the rect, how do i specify the color and width ? 
 By default, all elements are DIV (a rect in html) so our rect is given by the fact that we return an object. 
-(return {} will draw a simple DIV)  
-The title is a sub element - direct texts are interpreted as direct texts.  
+(return {} will draw a simple DIV). The title is a sub element - direct texts are interpreted as direct texts.  
+
+So the resulting HTML will be:
+``` html
+<DIV class="button">hello beautiful world</DIV
+``` 
+
 Concerning size and colors, in exact, the second rule is: **always avoid specifying cosmetic things if you can**. Why ? Because cosmetic is the role of CSS, not hierarchy nor logic. The tip here is to say that the DIV's class is 'button' then in css we can define a rule that will describe the cosmetic parts of the button:
 
 ``` css
