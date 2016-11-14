@@ -9,7 +9,7 @@ Header is composed of your logo, a title, menu bar is composed of sub menus and 
 
 This hierarchy concept is important, because the most important part of your work (forgetting your business) will be to describe it. In exact, we describe this with JSon. In fact, in javascript, JSon is a simple javascript object.
 
-If i want to describe an application with a header a content and a status bar, you will return this kind of JSon:
+If i want to describe an application with a header a content and a status bar, i will return this kind of JSon:
 
 ``` javascript
 return {
@@ -64,6 +64,31 @@ new Button( { title: 'hello beautiful world' } );
 ```
  
 Well, i have to stop and talk about events and hierarchy (it's a rule): ** sub elements never know their parents **. They must act as if they were orphans or living in an empty space. So how can they notify somebody that something happen for them ?  - events - The owner of sub items can listen to them for such events or it can give them a callback to call in this case. To do that, it will observe/listen the sub element.
+
+Ok, we can continue with our button. The rendering of our button is simple:
+
+``` javascript
+
+return {
+    cls: 'button',
+    items: [
+        this.title
+    ]
+}
+
+```
+
+Oups, that all - where is the rect, how do i specify the color and width ? 
+By default, all elements are DIV (a rect is html) so our rect is given by the fact that we return an object. The title is a sub element - direct texts are interpreted by direct texts.
+In exact, the second rule is: always avoid specifying cosmetic things if you can. Why ? Because cosmetic is the role of CSS, not hierarchy. The tip here is to say that the DIV's class is 'button' then in css we can define a rule that will describe the cosmetic parts of the button:
+
+``` css
+.button {
+    border: 1px solid black;
+    padding: 4px 8px;
+}
+```
+
 
 
 
