@@ -51,19 +51,22 @@ return {
 
 An application is not static (if it is, just write it in html), so a lot of elements may change in response of user actions: menu selection, open a window...
 
-Each time something change or appear, we have to render or re-render a part of the page (the html). And that we will do.
+Each time something change or appear, we have to render or re-render a part of the page (the html). And this is what we will do.
 
 In the rendering method of components, you can integrate a simple or complex logic to decide which parts need to be rendered, with what styles and the desired sizes.  
-Components get only one parameter, their configuration. In this object, they will take everything they need to display informations. 
+Components get only one parameter, their configuration. In this configuration object, they will take everything they need to display informations. 
 
 Let's take the button example:
-A simple button has a border and a text (yes, it's really a simple button). The logic behind is simple, depending of it's state, we will render something different - it's title, focus, disabled...
-The button configuration is simple, just a title.
-And finally, it will be a generator of events (clicks).
-
-Well, i have to stop and talk about events and hierarchy: Sub elements never (it's a rule) know their parents. They must act as if they were orphans or living in an empty space. So how can they notify somebody that something happen for them ?  
+A simple button is a rectangle with a border and a text (yes, it's really a simple button). The logic behind is simple, display the rect, the title and depending of it's state (focus, disabled...) display the correct style.
+It will also be a generator of events (clicks). In this case, the button configuration is simple, just a title.
+``` javascript
+new Button( { title: 'hello beautiful world' } );
+ 
+Well, i have to stop and talk about events and hierarchy (it's a rule): ** sub elements never  know their parents **. They must act as if they were orphans or living in an empty space. So how can they notify somebody that something happen for them ?  
 Events. 
-The owner of sub items can listen to them for such events or it can give them a callback to call in this case.
+The owner of sub items can listen to them for such events or it can give them a callback to call in this case. To do that, it will observe/listen the sub element.
+
+
 
 
 
