@@ -68,19 +68,17 @@ Well, i have to stop and talk about events and hierarchy (it's a rule): **sub el
 Ok, we can continue with our button. The rendering of our button is simple:
 
 ``` javascript
-
 return {
     cls: 'button',
     items: [
         this.title
     ]
 }
-
 ```
 
 Oups, that all - where is the rect, how do i specify the color and width ? 
-By default, all elements are DIV (a rect is html) so our rect is given by the fact that we return an object. The title is a sub element - direct texts are interpreted by direct texts.
-In exact, the second rule is: **always avoid specifying cosmetic things if you can**. Why ? Because cosmetic is the role of CSS, not hierarchy. The tip here is to say that the DIV's class is 'button' then in css we can define a rule that will describe the cosmetic parts of the button:
+By default, all elements are DIV (a rect is html) so our rect is given by the fact that we return an object.  The title is a sub element - direct texts are interpreted by direct texts.  
+Concerning size and colors, in exact, the second rule is: **always avoid specifying cosmetic things if you can**. Why ? Because cosmetic is the role of CSS, not hierarchy. The tip here is to say that the DIV's class is 'button' then in css we can define a rule that will describe the cosmetic parts of the button:
 
 ``` css
 .button {
@@ -89,31 +87,81 @@ In exact, the second rule is: **always avoid specifying cosmetic things if you c
 }
 ```
 
+By the way, you should use a higher level of CSS with something like LESS or SCSS then allow css hierarchy.
+Now, we will look at the states ; we talk about focus for example.  
+We will add a focus state is our button's class: _focus. So we can now return the following JSon (remember we never change cosmetic) :
 
+``` javascript
 
+var cls = 'button';
+if( this._focus ) {
+    cls += ' focus';
+}
 
+return {
+    cls: cls,
+    items: [
+        this.title
+    ]
+}
+```
 
+We see here that you can specify multiple classes just by separating them with spaces. When our button has the focus, the class attribute will be 'button focus', so in our css, we can reflect this state:
 
+``` css
+.button {
+    border: 1px solid black;
+    padding: 4px 8px;
+}
+.button.focus {
+    background-color: red;  /* i love flashy colors */
+}
+```
 
+Next operation, update our variable _focus to reflect the focus state of our button. We can do that by specifying in the render function. For now i show you only the return part of this function, the real code should have been:
 
+``` javascript
 
+// Button is a Component
+class Button extends Component
+{
+    // the constructor accept an object as parameter
+    constructor( cfg ) {
+        super( cfg ); // we pass this objet to our parent class
+        this._focus = false; // we initially do now have focus
+    }
 
+    // the method called to render our object
+    render( ) {
 
+        // our code
+        var cls = 'button';
+        if( this._focus ) {
+            cls += ' focus';
+        }
 
+        return {
+            cls: cls,
+            items: [
+                this.title
+            ]
+        }
+    }
+}
+```
 
+The full code is here now. Let's focus on our render code. We will add 2 event handlers: onfocus and onblur.
 
-
-
-
-
-
-
-
-
-
-
-
-
+``` javascript
+        return {
+            cls: cls,
+            onfocus: this.onFocus,
+            onblur: this.onBlur,
+            items: [
+                this.title
+            ]
+        }
+```
 
 
 
