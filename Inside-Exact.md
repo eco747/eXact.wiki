@@ -73,7 +73,8 @@ It will also be a generator of events (clicks). In this case, the button configu
 ``` javascript
 new Button( { title: 'hello beautiful world' } );
 ```
- 
+
+And our button will render the following code:
 
 ``` javascript
 return {
@@ -85,7 +86,9 @@ return {
 ```
 
 Oups, that all - where is the rect, how do i specify the color and width ? 
-By default, all elements are DIV (a rect in html) so our rect is given by the fact that we return an object.  The title is a sub element - direct texts are interpreted as direct texts.  
+By default, all elements are DIV (a rect in html) so our rect is given by the fact that we return an object. 
+(return {} will draw a simple DIV)  
+The title is a sub element - direct texts are interpreted as direct texts.  
 Concerning size and colors, in exact, the second rule is: **always avoid specifying cosmetic things if you can**. Why ? Because cosmetic is the role of CSS, not hierarchy nor logic. The tip here is to say that the DIV's class is 'button' then in css we can define a rule that will describe the cosmetic parts of the button:
 
 ``` css
@@ -93,9 +96,8 @@ Concerning size and colors, in exact, the second rule is: **always avoid specify
     border: 1px solid black;
     padding: 4px 8px;
 }
+/* BTW: you should use a higher level of CSS with something like LESS or SCSS that allow css hierarchy */
 ```
-
-By the way, you should use a higher level of CSS with something like LESS or SCSS that allow css hierarchy.  
 
 Let's look at events now, the purpose of a button is to be clicked, but just before that, i will show you the real code of our button:
 
