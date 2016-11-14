@@ -1,4 +1,4 @@
-The key of eXact are Components and Elements.
+The key of eXact are Components and Elements, Hierarchy and events.
 
 - Components are classes (of high level) that manage complex things, respond to events, do the evolved parts and render elements, because in javascript frameworks, the final purpose is to generate javascript / html.
 - The elements are the 'things' that will be rendered.
