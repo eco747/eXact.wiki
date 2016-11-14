@@ -61,10 +61,11 @@ A simple button is a rectangle with a border and a text (yes, it's really a simp
 It will also be a generator of events (clicks). In this case, the button configuration is simple, just a title.
 ``` javascript
 new Button( { title: 'hello beautiful world' } );
+```
  
-Well, i have to stop and talk about events and hierarchy (it's a rule): ** sub elements never  know their parents **. They must act as if they were orphans or living in an empty space. So how can they notify somebody that something happen for them ?  
-Events. 
-The owner of sub items can listen to them for such events or it can give them a callback to call in this case. To do that, it will observe/listen the sub element.
+Well, i have to stop and talk about events and hierarchy (it's a rule): ** sub elements never know their parents **. They must act as if they were orphans or living in an empty space. So how can they notify somebody that something happen for them ?  - events - The owner of sub items can listen to them for such events or it can give them a callback to call in this case. To do that, it will observe/listen the sub element.
+
+
 
 
 
