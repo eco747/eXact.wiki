@@ -1,4 +1,6 @@
-The key of eXact are Components and Elements, Hierarchy and events.
+# Introduction #
+
+The key of exact are Components and Elements, Hierarchy and Events, and virtual DOM.
 
 - Components are classes (of high level) that manage complex things, respond to events, do the evolved parts and render elements, because in javascript frameworks, the final purpose is to generate javascript / html.
 - The elements are the 'things' that will be rendered.
@@ -54,7 +56,11 @@ An application is not static (if it is, just write it in html), so a lot of elem
 Each time something change or appear, we have to render or re-render a part of the page (the html). And this is what we will do.
 
 In the rendering method of components, you can integrate a simple or complex logic to decide which parts need to be rendered, with what styles and the desired sizes.  
-Components get only one parameter, their configuration. In this configuration object, they will take everything they need to display informations. 
+Components get only one parameter, their configuration. In this configuration object, they will take everything they need to display informations.  Every passed values will be members of the Component.
+
+We can render as often we want because only changes are really sent to the browser (to the DOM), this is the virtual DOM mechanism. DOM is the hierarchy seen by the browser, each time you modify the DOM, the browser redraw the screen where the changes occur... this is a slow process. So to avoid this, exact maintain internally  a virtual DOM, an exact super fast copy of the real one. When you re-render an element, exact check if something change, what is the change and then decide if a real DOM change is needed, if so do it. In fact, if nothing change, you can render your full app with thousand of components every ms without any change in the browser, this is really fast.
+
+# Practice #
 
 Let's take the button example:
 A simple button is a rectangle with a border and a text (yes, it's really a simple button). The logic behind is simple, display the rect, the title and depending of it's state (focus, disabled...) display the correct style.
@@ -77,8 +83,8 @@ return {
 ```
 
 Oups, that all - where is the rect, how do i specify the color and width ? 
-By default, all elements are DIV (a rect is html) so our rect is given by the fact that we return an object.  The title is a sub element - direct texts are interpreted by direct texts.  
-Concerning size and colors, in exact, the second rule is: **always avoid specifying cosmetic things if you can**. Why ? Because cosmetic is the role of CSS, not hierarchy. The tip here is to say that the DIV's class is 'button' then in css we can define a rule that will describe the cosmetic parts of the button:
+By default, all elements are DIV (a rect in html) so our rect is given by the fact that we return an object.  The title is a sub element - direct texts are interpreted as direct texts.  
+Concerning size and colors, in exact, the second rule is: **always avoid specifying cosmetic things if you can**. Why ? Because cosmetic is the role of CSS, not hierarchy nor logic. The tip here is to say that the DIV's class is 'button' then in css we can define a rule that will describe the cosmetic parts of the button:
 
 ``` css
 .button {
@@ -87,61 +93,23 @@ Concerning size and colors, in exact, the second rule is: **always avoid specify
 }
 ```
 
-By the way, you should use a higher level of CSS with something like LESS or SCSS then allow css hierarchy.
-Now, we will look at the states ; we talk about focus for example.  
-We will add a focus state is our button's class: _focus. So we can now return the following JSon (remember we never change cosmetic) :
+By the way, you should use a higher level of CSS with something like LESS or SCSS that allow css hierarchy.  
+
+Let's look at events now, the purpose of a button is to be clicked, but just before that, i will show you the real code of our button:
 
 ``` javascript
-
-var cls = 'button';
-if( this._focus ) {
-    cls += ' focus';
-}
-
-return {
-    cls: cls,
-    items: [
-        this.title
-    ]
-}
-```
-
-We see here that you can specify multiple classes just by separating them with spaces. When our button has the focus, the class attribute will be 'button focus', so in our css, we can reflect this state:
-
-``` css
-.button {
-    border: 1px solid black;
-    padding: 4px 8px;
-}
-.button.focus {
-    background-color: red;  /* i love flashy colors */
-}
-```
-
-Next operation, update our variable _focus to reflect the focus state of our button. We can do that by specifying in the render function. For now i show you only the return part of this function, the real code should have been:
-
-``` javascript
-
 // Button is a Component
 class Button extends Component
 {
     // the constructor accept an object as parameter
     constructor( cfg ) {
         super( cfg ); // we pass this objet to our parent class
-        this._focus = false; // we initially do now have focus
     }
 
-    // the method called to render our object
+    // the render method 
     render( ) {
-
-        // our code
-        var cls = 'button';
-        if( this._focus ) {
-            cls += ' focus';
-        }
-
         return {
-            cls: cls,
+            cls: 'button',
             items: [
                 this.title
             ]
@@ -150,18 +118,15 @@ class Button extends Component
 }
 ```
 
-The full code is here now. Let's focus on our render code. We will add 2 event handlers: onfocus and onblur.
+As we saw previously, there are two ways to notify owners in hierarchy: events and callbacks. We will look at the callback way for our button.  
+We will add a new parameter in the constructor config - handler:
 
 ``` javascript
-        return {
-            cls: cls,
-            onfocus: this.onFocus,
-            onblur: this.onBlur,
-            items: [
-                this.title
-            ]
-        }
+    new Button( {title: 'hello beautiful world', handler: myCallback } );
+    
+    function myCallback( ) {
+        alert( 'you clicked the world !' );
+    }
 ```
-
 
 
